@@ -24,7 +24,7 @@ All browser logs:
 
 Browser namespaces follow the namespace of the backend logger: with the Kuzzle `app.log`, a `dashboard:map` entry is logged under `kuzzle:app:browser:dashboard:map`. The examples below match any prefix.
 
-With the `loki` preset, `namespace` is a stream label (`propsToLabels` defaults to `['namespace']`): filter on it in the stream selector, which is faster:
+With the `loki` preset, `namespace` is always a stream label: filter on it in the stream selector, which is faster:
 
 ```
 {service_name="my-app", namespace=~"(.+:)?browser(:.+)?"}
@@ -37,7 +37,7 @@ Errors of a frontend application or namespace:
 {service_name="my-app", level=~"error|fatal", namespace=~"(.+:)?browser:dashboard:map(:.+)?"} | json | source="browser"
 ```
 
-As `namespace` is a stream label, `json` extracts the field as `namespace_extracted`: filter on the label in the stream selector instead. Without the label (`propsToLabels: []`), filter after `json`: `| json | namespace=~"..."`.
+As `namespace` is a stream label, `json` extracts the field as `namespace_extracted`: filter on the label in the stream selector instead.
 
 The most frequent errors over the dashboard time range, grouped by [fingerprint](/modules/logger/1/guides/browser-logs-ingestion#fingerprint) (use an instant query and a table panel):
 

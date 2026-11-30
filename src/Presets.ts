@@ -135,9 +135,12 @@ export abstract class Presets {
               60: 'fatal',
             },
             // The namespace (`kuzzle:app:mqtt`) tells which part of an application
-            // wrote an entry: a label, it can be selected in Grafana without parsing
-            // the lines. Namespaces are static, so it adds few streams
-            propsToLabels: transport.presetOptions.propsToLabels ?? ['namespace'],
+            // wrote an entry: always a label, so that it can be selected in Grafana
+            // without parsing the lines, whatever other fields are given.
+            // Namespaces are static, so it adds few streams
+            propsToLabels: [
+              ...new Set([...(transport.presetOptions.propsToLabels ?? []), 'namespace']),
+            ],
             // pino-loki 3 sends the `meta` property as structured metadata by
             // default, pino-loki 2 does not
             structuredMetaKey: structuredMetaKey ?? false,

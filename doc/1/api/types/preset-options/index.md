@@ -54,7 +54,7 @@ interface LokiPresetOptions extends BasePresetOptions {
   presetOptions: {
     host: string;
     labels?: Record<string, string>;
-    propsToLabels?: string[]; // Defaults to ['namespace']
+    propsToLabels?: string[]; // In addition to 'namespace', always a label
     headers?: Record<string, string>;
     batching?: boolean; // Defaults to true
     interval?: number; // In seconds. Defaults to 1

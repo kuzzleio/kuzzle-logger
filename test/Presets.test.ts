@@ -124,13 +124,18 @@ describe('Presets.expandPresets', () => {
       });
     });
 
-    it('can send the namespace in the line only', () => {
-      const config = Presets.expandPresets(
-        { preset: 'loki', presetOptions: { host: 'http://loki:3100', propsToLabels: [] } },
-        {},
-      );
+    it('always uses the namespace as a label', () => {
+      const labels = (propsToLabels: string[]) =>
+        (
+          Presets.expandPresets(
+            { preset: 'loki', presetOptions: { host: 'http://loki:3100', propsToLabels } },
+            {},
+          ) as any
+        ).options.propsToLabels;
 
-      expect((config as any).options.propsToLabels).toEqual([]);
+      expect(labels([])).toEqual(['namespace']);
+      expect(labels(['nodeId'])).toEqual(['nodeId', 'namespace']);
+      expect(labels(['namespace', 'nodeId'])).toEqual(['namespace', 'nodeId']);
     });
 
     it('applies the preset options', () => {
