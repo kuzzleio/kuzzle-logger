@@ -1,3 +1,10 @@
+## [1.8.0-beta.1](https://github.com/kuzzleio/kuzzle-logger/compare/v1.7.0...v1.8.0-beta.1) (2026-12-03)
+
+### Features
+
+* **logger:** write the service name in every entry ([#82](https://github.com/kuzzleio/kuzzle-logger/issues/82)) ([d3cbe56](https://github.com/kuzzleio/kuzzle-logger/commit/d3cbe5623e2b68fd8cfed73ca2f0d35e39d56603))
+* **presets:** namespace always a label of the loki preset ([#81](https://github.com/kuzzleio/kuzzle-logger/issues/81)) ([b5152a9](https://github.com/kuzzleio/kuzzle-logger/commit/b5152a932f1b34cf8a1b371a16f36cbcf18dfc55))
+
 ## [1.6.0-beta.4](https://github.com/kuzzleio/kuzzle-logger/compare/v1.6.0-beta.3...v1.6.0-beta.4) (2026-10-22)
 
 ### Features
