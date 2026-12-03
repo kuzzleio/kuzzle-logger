@@ -72,7 +72,6 @@ transport: {
   presetOptions: {
     host: 'http://localhost:3100',
     labels: { environment: 'production' },
-    propsToLabels: ['namespace'],
   },
 }
 ```
@@ -81,7 +80,7 @@ transport: {
 | ------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `host`              | –                               | Required. Loki URL.                                                                                               |
 | `labels`            | –                               | Labels added to every stream. `service_name` is set from `serviceName`, unless `labels.service_name` is provided. |
-| `propsToLabels`     | –                               | Entry fields used as labels, e.g. `['namespace']`. Only use fields with few distinct values.                      |
+| `propsToLabels`     | `['namespace']`                 | Entry fields used as labels, in addition to `namespace`. Only use fields with few distinct values.                |
 | `headers`           | –                               | HTTP headers of the requests, e.g. `{ Authorization: 'Bearer ...' }`.                                             |
 | `batching`          | `true`                          | Sends entries in batches.                                                                                         |
 | `interval`          | `1`                             | Batching interval, in seconds.                                                                                    |
@@ -89,6 +88,8 @@ transport: {
 | `levelMap`          | Pino levels, `warn` → `warning` | Mapping of Pino numeric levels to Loki level names.                                                               |
 | `structuredMetaKey` | `false`                         | Entry field sent as Loki structured metadata, e.g. `'meta'`. Disabled by default, including with pino-loki 3.     |
 | `timeout`           | `30000` (pino-loki default)     | Timeout of the requests to Loki, in milliseconds.                                                                 |
+
+The [namespace](/modules/logger/1/guides/child-logger) of the entries is always a label, to filter on it in the stream selector (`{service_name="my-app", namespace=~"kuzzle:app:mqtt(:.+)?"}`). Keep namespaces static: each value is a Loki stream. In the lines, `| json` then extracts the field as `namespace_extracted`.
 
 The preset gives the same result with pino-loki 2 and 3: it passes `interval` and `maxBufferSize` in the `batching` object read by pino-loki 3, and keeps the top-level `interval` read by pino-loki 2.
 

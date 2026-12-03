@@ -117,11 +117,25 @@ describe('Presets.expandPresets', () => {
             50: 'error',
             60: 'fatal',
           },
-          propsToLabels: [],
+          propsToLabels: ['namespace'],
           structuredMetaKey: false,
         },
         target: 'pino-loki',
       });
+    });
+
+    it('always uses the namespace as a label', () => {
+      const labels = (propsToLabels: string[]) =>
+        (
+          Presets.expandPresets(
+            { preset: 'loki', presetOptions: { host: 'http://loki:3100', propsToLabels } },
+            {},
+          ) as any
+        ).options.propsToLabels;
+
+      expect(labels([])).toEqual(['namespace']);
+      expect(labels(['nodeId'])).toEqual(['nodeId', 'namespace']);
+      expect(labels(['namespace', 'nodeId'])).toEqual(['namespace', 'nodeId']);
     });
 
     it('applies the preset options', () => {

@@ -33,6 +33,7 @@ export interface LokiPresetOptions<TransportOptions = Record<string, any>>
     labels?: Record<string, string>;
     levelMap?: Record<number, string>;
     maxBufferSize?: number;
+    /** Entry fields used as labels, in addition to `namespace`, which always is one */
     propsToLabels?: string[];
     structuredMetaKey?: string | false;
     timeout?: number;
