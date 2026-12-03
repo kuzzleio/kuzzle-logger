@@ -21,12 +21,12 @@ interface KuzzleLoggerConfig {
 }
 ```
 
-| Property           | Default  | Description                                                                                                                       |
-| ------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `level`            | `info`   | Minimum level of the logged entries: `trace`, `debug`, `info`, `warn`, `error`, `fatal` or `silent` (nothing is logged).          |
-| `serviceName`      | –        | Name of the service. Used by the `loki` preset (`service_name` label) and the `kuzzle-elasticsearch` preset (ECS `service.name`). |
-| `transport`        | `stdout` | Where entries are written. See [TransportConfig](/modules/logger/1/api/types/transport-config).                                   |
-| `getMergingObject` | –        | Called on each log: the fields it returns are added to the entry, and to the entries of the child loggers.                        |
+| Property           | Default  | Description                                                                                                                                                                             |
+| ------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `level`            | `info`   | Minimum level of the logged entries: `trace`, `debug`, `info`, `warn`, `error`, `fatal` or `silent` (nothing is logged).                                                                |
+| `serviceName`      | –        | Name of the service, written in every entry (`service_name` field). Also the `service_name` label of the `loki` preset and the ECS `service.name` of the `kuzzle-elasticsearch` preset. |
+| `transport`        | `stdout` | Where entries are written. See [TransportConfig](/modules/logger/1/api/types/transport-config).                                                                                         |
+| `getMergingObject` | –        | Called on each log: the fields it returns are added to the entry, and to the entries of the child loggers.                                                                              |
 
 `getMergingObject` adds context known at log time, e.g. the ID of the current request:
 
