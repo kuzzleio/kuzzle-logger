@@ -43,6 +43,8 @@ transport: {
 - When `NODE_ENV` is `development` or not set, entries are pretty-printed with `pino-pretty`, which must be installed (`npm install pino-pretty`).
 - Otherwise, entries are written as JSON lines.
 
+With a `serviceName`, every entry carries a `service_name` field, as with every other transport.
+
 This is the preset used when `transport` is not set.
 
 ## file

@@ -80,6 +80,40 @@ describe('KuzzleLogger', () => {
     expect(lines[1].requestId).toBe('req-2');
   });
 
+  describe('serviceName', () => {
+    it('is written in every entry, with the default bindings', () => {
+      const { logger, lines } = createMemoryLogger({ serviceName: 'my-service' });
+
+      logger.info('hello');
+      logger.info({ foo: 'bar' }, 'hello');
+
+      for (const line of lines) {
+        expect(line).toMatchObject({
+          hostname: expect.any(String),
+          pid: process.pid,
+          service_name: 'my-service',
+        });
+      }
+    });
+
+    it('is written in the entries of the child loggers', () => {
+      const { logger, lines } = createMemoryLogger({ serviceName: 'my-service' });
+
+      logger.child('api').child('auth').info('hello');
+
+      expect(lines[0]).toMatchObject({ namespace: 'api:auth', service_name: 'my-service' });
+    });
+
+    it('is not written when not set', () => {
+      const { logger, lines } = createMemoryLogger();
+
+      logger.info('hello');
+
+      expect(lines[0]).not.toHaveProperty('service_name');
+      expect(lines[0]).toMatchObject({ hostname: expect.any(String), pid: process.pid });
+    });
+  });
+
   describe('level', () => {
     it('defaults to info', () => {
       const { logger, lines } = createMemoryLogger();

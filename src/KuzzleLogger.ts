@@ -1,7 +1,8 @@
 import { Logger, pino } from 'pino';
 
+import { pinoOptions } from './pinoOptions';
 import { Presets } from './Presets';
-import { errorSerializers, isErrorLike } from './serializeError';
+import { isErrorLike } from './serializeError';
 import { JSONObject } from './types/JSONObject';
 import { KuzzleLoggerConfig } from './types/KuzzleLoggerConfig';
 
@@ -60,7 +61,7 @@ export class KuzzleLogger {
 
     if (!skipPinoInstance) {
       this._pino = pino(
-        { level: level ?? 'info', serializers: errorSerializers },
+        pinoOptions({ level, serviceName: globalSettings.serviceName }),
         pino.transport(transportConfig),
       );
     }
